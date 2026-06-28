@@ -839,87 +839,6 @@ body {
   transform: translateY(-1px);
 }
 
-/* FOOTER */
-.footer {
-  background: var(--text-heading);
-  color: #fff;
-  padding: 4rem 0 2rem;
-}
-
-.footer-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 3rem;
-  margin-bottom: 3rem;
-}
-
-.footer-brand .nav-logo {
-  display: inline-block;
-  margin-bottom: 1rem;
-}
-
-.footer-brand p {
-  color: rgba(255,255,255,0.6);
-  font-size: 0.9rem;
-  line-height: 1.7;
-  max-width: 260px;
-}
-
-.footer-col h4 {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 1.25rem;
-  color: rgba(255,255,255,0.5);
-}
-
-.footer-col a {
-  display: block;
-  color: rgba(255,255,255,0.8);
-  text-decoration: none;
-  font-size: 0.92rem;
-  margin-bottom: 0.7rem;
-  transition: color 0.2s;
-}
-
-.footer-col a:hover { color: #fff; }
-
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.1);
-  padding-top: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.footer-bottom p {
-  color: rgba(255,255,255,0.4);
-  font-size: 0.85rem;
-}
-
-.footer-bottom-links {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.footer-bottom-links a {
-  color: rgba(255,255,255,0.4);
-  text-decoration: none;
-  font-size: 0.85rem;
-  transition: color 0.2s;
-}
-
-.footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
-
 /* SCROLL REVEAL */
 .reveal {
   opacity: 0;
@@ -957,27 +876,10 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .footer-grid,
-  .footer div[style*="grid-template-columns"] {
-    grid-template-columns: 1fr 1fr !important;
-    gap: 2rem !important;
-  }
-
-  .footer div[style*="justify-content:space-between"] {
-    flex-direction: column !important;
-    gap: 0.5rem !important;
-    text-align: center !important;
-  }
-
   .dark-cta h2 { font-size: 1.8rem; }
 }
 
 @media (max-width: 480px) {
-  .footer-grid,
-  .footer div[style*="grid-template-columns"] {
-    grid-template-columns: 1fr !important;
-  }
-
   .hero-buttons {
     flex-direction: column;
   }
@@ -1340,9 +1242,9 @@ body {
 <footer class="footer">
   <div class="footer__inner">
     <div>
-      <a href="index.html" class="footer__logo">sera</a>
-      <p class="footer__brand-desc">AI-powered call coverage that answers every patient call, captures intake data, and delivers structured summaries — 24/7.</p>
-      <div class="footer__hipaa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Built for HIPAA · BAA before go-live</div>
+      <a href="index.html" class="footer__logo"><img src="assets/images/sera-wordmark.png" alt="Sera" width="90" height="30"></a>
+      <p class="footer__brand-desc">AI-powered call coverage that answers every patient call, captures intake data, and delivers structured summaries, 24/7.</p>
+      <div class="footer__hipaa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Built for HIPAA &middot; BAA before go-live</div>
       <div class="footer__social">
         <a href="https://twitter.com/joinsera" target="_blank" rel="noopener" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         <a href="https://linkedin.com/company/joinsera" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
@@ -1376,7 +1278,7 @@ body {
         <a href="pricing.html">Pricing</a>
         <a href="security.html">Security</a>
         <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+        <a href="terms.html">Terms of Service</a>
       </div>
     </div>
   </div>

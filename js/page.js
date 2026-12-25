@@ -20,7 +20,7 @@
     var draw=function(t){film.classList.toggle('started',t>.05);
       timed.forEach(function(e){e.classList.toggle('off',t<+e.dataset.at)});
       var n=t/DUR*bars.length;bars.forEach(function(b,i){b.classList.toggle('p',i<n)});
-      var c=$('#fchip');c.textContent=t<.3?'Ringing':t<46.2?'On the call':'Booked';c.className='chip'+(t>=.3?' live':'');
+      var c=$('#fchip');c.textContent=t<.3?'Ringing':t<46.8?'On the call '+mmss(t):'Booked';c.className='chip'+(t>=.3?' live':'');
       scrub.value=t;tm.textContent=mmss(t)+' / '+mmss(DUR)};
     window.seraFilm=draw;
     var on=function(p){film.classList.toggle('playing',p);btn.setAttribute('aria-label',p?'Pause':'Play');btn.innerHTML=p?'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>'};
@@ -32,6 +32,23 @@
     if(IO)new IntersectionObserver(function(e){if(!e[0].isIntersecting&&!A.paused)A.pause()}).observe(film);
     on(false);draw(0);
   }
+
+  /* ---- Scroll turns the model. Frames load only as you get near it. ---- */
+  var tn=$('#turn');
+  if(tn){var mc=$('#model'),mx=mc.getContext('2d'),small=innerWidth<700,N=small?48:96,dir='media/model/'+(small?'s':'l')+'/',fr=[],cur=-1,ls=$$('.lines3 p',tn);
+    mc.width=small?854:1280;mc.height=small?480:720;
+    var put=function(i){var k=i;while(k>=0&&!(fr[k]&&fr[k].complete&&fr[k].naturalWidth))k--;if(k<0||k===cur)return;cur=k;mx.drawImage(fr[k],0,0,mc.width,mc.height)};
+    var prog=function(){var r=tn.getBoundingClientRect();return Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-innerHeight)))};
+    var want=0,now=0,busy=false,ends=[.24,.48,.72,1.01];
+    var tickm=function(){now+=(want-now)*.16;if(Math.abs(want-now)<.0006)now=want;put(Math.round(now*(N-1)));var j=0;while(now>=ends[j])j++;ls.forEach(function(l,k){l.classList.toggle('on',k===j);l.classList.toggle('was',k<j)});if(now!==want)requestAnimationFrame(tickm);else busy=false};
+    var move=function(){want=calm?1:prog();if(!busy){busy=true;requestAnimationFrame(tickm)}};
+    var load=function(){for(var i=0;i<N;i++){(function(i){var im=new Image();im.onload=function(){if(i<=Math.round(now*(N-1)))cur=-1,put(Math.round(now*(N-1)))};im.src=dir+('0'+(i+1)).slice(-2)+'.webp';fr[i]=im})(i)}addEventListener('scroll',move,{passive:true});move()};
+    if(IO){var lo=new IntersectionObserver(function(e){if(e[0].isIntersecting){lo.disconnect();load()}},{rootMargin:'1400px'});lo.observe(tn)}else load()}
+
+  /* ---- Flip cards: each turns over once as it scrolls up, then on tap ---- */
+  $$('.flip').forEach(function(c,i){var t=false,f=function(v){c.classList.toggle('on',v);c.setAttribute('aria-pressed',String(v))};
+    c.addEventListener('click',function(){t=true;f(!c.classList.contains('on'))});
+    if(IO&&!calm){var fo=new IntersectionObserver(function(e){if(e[0].isIntersecting){fo.disconnect();setTimeout(function(){if(!t){f(true);setTimeout(function(){if(!t)f(false)},2600)}},700+(i%3)*320)}},{rootMargin:'0px 0px -34% 0px',threshold:.5});fo.observe(c)}});
 
   /* ---- Walkthrough ---- */
   var steps=$$('.step');
@@ -53,11 +70,11 @@
   if(day){var H=[[0,'Everyone\'s asleep','It rings out. You see it at 6 AM.','Sera answers and books your first opening.'],[5.5,'Loading the truck','You call back later. Maybe.','Sera has the details before you leave the yard.'],[8,'Up on a roof','Your phone\'s in the truck.','Sera answers. You see it at the bottom of the ladder.'],[12,'Lunch, finally','You pick up with your mouth full.','Eat. Sera\'s got it.'],[13,'Up on a roof again','Two missed calls, no messages.','Both answered, one booked.'],[16,'Sitting with a homeowner','You let it ring so you don\'t lose this one.','You keep this one and don\'t lose the other.'],[18,'Dinner','You answer at the table, or you don\'t.','Sera answers. You read it after dessert.'],[21,'Kids\' bedtime','Voicemail.','Sera takes it and marks a leak urgent.'],[22.5,'In bed','It rings out. They call the next roofer.','Sera picks up.']];
     var S=[[0,'#0B1420','#1A2836'],[5,'#1B2A44','#5B5670'],[6.5,'#5E7FA3','#F2B58A'],[9,'#6FB1DE','#CFE8F5'],[15,'#5FA6D6','#CBE4F2'],[18,'#4F6E99','#F0A071'],[20,'#1F2D4A','#6A4F6B'],[22,'#0D1726','#1C2A3A'],[24,'#0B1420','#1A2836']];
     var hx=function(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})},mixc=function(a,b,k){a=hx(a);b=hx(b);return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*k)}).join()+')'};
-    var r=$('input',day),orb=$('.orb',day),wins=$$('.w',day);
+    var r=$('input',day),orb=$('.orb',day),wins=$$('.w,.g',day);
     var paint=function(){var h=+r.value,i=0;while(S[i+1][0]<h)i++;var k=(h-S[i][0])/(S[i+1][0]-S[i][0]);
       $('.sky',day).style.background='linear-gradient('+mixc(S[i][1],S[i+1][1],k)+','+mixc(S[i][2],S[i+1][2],k)+')';
       var sun=h>=6&&h<=19.5,p=sun?(h-6)/13.5:((h+24-19.5)%24)/10.5;orb.style.left=8+p*84+'%';orb.style.top=78-Math.sin(p*Math.PI)*62+'%';orb.style.background=sun?'#FFE3A3':'#E8EEF2';orb.style.boxShadow=sun?'0 0 70px 20px rgba(255,214,130,.55)':'0 0 40px 4px rgba(232,238,242,.25)';
-      var lit=h>=17.5&&h<23||h>=5.5&&h<7.5;wins.forEach(function(w){w.setAttribute('fill',lit?'#FFD88A':'#1A252C')});
+      var lit=h>=17.5&&h<23||h>=5.5&&h<7.5;var dark=h<5?1:h<7?(7-h)/2:h<17.5?0:h<20.5?(h-17.5)/3:1;$('.night',day).style.opacity=dark*.62;$('.stars',day).style.opacity=Math.max(0,dark*1.4-.4);$('.clouds',day).style.opacity=.75*(1-dark)+.06;$('.glow',day).style.opacity=lit?1:0;
       var j=0;while(H[j+1]&&H[j+1][0]<=h)j++;var hh=Math.floor(h),mm=h%1?'30':'00',t=(hh%12||12)+':'+mm+(hh%24<12?' AM':' PM');
       $('#hr').textContent=t;$('#doing').textContent=H[j][1];$('#wo1').textContent=H[j][2];$('#wi1').textContent=H[j][3];r.setAttribute('aria-valuetext',t+', '+H[j][1])};
     r.addEventListener('input',function(){auto=false;paint()});var auto=true;paint();

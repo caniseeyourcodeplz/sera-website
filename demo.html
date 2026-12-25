@@ -2,141 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Book a Demo | Sera AI | Hear Sera answer a call live</title>
-<meta name="description" content="Book a 30-minute demo. Hear Sera answer a live call on your number, see the summary workflow, and get a custom ROI estimate for your practice.">
-<meta property="og:title" content="Book a Demo | Sera AI">
-<meta property="og:description" content="Hear Sera answer a call. Live. 30 minutes. See the full summary workflow and get a custom ROI estimate.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a demo | Sera</title>
+<meta name="description" content="See Sera set up for your trade in 15 minutes.">
+<meta property="og:title" content="Book a demo | Sera">
+<meta property="og:description" content="See Sera set up for your trade in 15 minutes.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://joinsera.us/demo">
-
-<link rel="icon" href="/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://joinsera.us/demo">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
-<style>
-.demo-page{background:var(--ivory);min-height:calc(100vh - 64px);padding:5rem 2rem 5rem}
-.demo-inner{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:start}
-
-.demo-copy .eyebrow{font-family:var(--font-mono);font-size:0.78rem;font-weight:600;letter-spacing:0.16em;color:var(--healthcare-green);text-transform:uppercase;margin-bottom:1rem}
-.demo-copy h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.25rem,4vw,2.8rem);line-height:1.1;letter-spacing:-0.015em;color:var(--charcoal);margin-bottom:1.25rem;max-width:14ch}
-.demo-copy .sub{font-family:var(--font-body);font-size:1.0625rem;line-height:1.7;color:var(--graphite);margin-bottom:2rem;max-width:50ch}
-
-.demo-points{list-style:none;padding:0;margin:0 0 2rem;display:flex;flex-direction:column;gap:1rem}
-.demo-points li{display:flex;gap:0.85rem;align-items:flex-start;font-family:var(--font-body);font-size:0.975rem;line-height:1.55;color:var(--charcoal)}
-.demo-points svg{flex-shrink:0;color:var(--healthcare-green);margin-top:2px}
-
-.demo-social{font-family:var(--font-body);font-size:0.875rem;color:var(--graphite);line-height:1.6;border-top:1px solid var(--rule);padding-top:1.5rem;max-width:48ch}
-
-.demo-embed-wrap{background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(26,26,26,0.06);padding:8px}
-.calendly-inline-widget{min-width:320px;height:680px;border-radius:12px;overflow:hidden}
-
-@media (max-width:900px){
-  .demo-inner{grid-template-columns:1fr;gap:2.5rem}
-  .demo-copy h1{max-width:none}
-  .demo-page{padding:3rem 1.25rem 4rem}
-  .calendly-inline-widget{height:720px}
-}
-</style>
+<meta property="og:url" content="https://joinsera.us/demo.html">
 <meta property="og:image" content="https://joinsera.us/assets/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://joinsera.us/assets/images/og-image.png">
+<link rel="canonical" href="https://joinsera.us/demo.html">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<nav class="nav" id="nav">
-  <div class="nav__inner">
-    <a href="index.html" class="nav__logo"><img src="assets/images/sera-wordmark.png" alt="Sera" style="height:30px;width:auto;display:block"></a>
-    <div class="nav__right">
-      <a href="index.html" class="nav__login">Home</a>
-      <a href="pricing.html" class="nav__login">Pricing</a>
-    </div>
-  </div>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="logo" href="index.html"><img src="assets/images/sera-wordmark.png" width="137" height="46" alt="Sera home"></a>
+<nav class="nav" aria-label="Main"><a href="product.html">How it works</a><a href="solutions.html">Trades</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a class="only" href="demo.html">Book a demo</a></nav>
 
-<section class="demo-page">
-  <div class="demo-inner">
-    <div class="demo-copy">
-      <p class="eyebrow">BOOK A DEMO</p>
-      <h1>Hear Sera answer a call. Live.</h1>
-      <p class="sub">In 30 minutes, we'll walk you through a live demo call, show you the summary it generates, and answer every question you have.</p>
-      <ul class="demo-points">
-        <li>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Live call demo on your actual phone number
-        </li>
-        <li>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          See the full summary workflow in the CRM
-        </li>
-        <li>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          Get a custom ROI estimate for your practice
-        </li>
-      </ul>
-      <p class="demo-social">Built for PT clinics, dental practices, and specialists across the New York metro area.</p>
-    </div>
+<a class="btn btn-go" href="demo.html">Book a demo</a>
+<button class="menu" type="button" aria-expanded="false">Menu</button>
+</div></header>
+<main id="main">
 
-    <div class="demo-embed-wrap">
-      <div class="calendly-inline-widget" data-url="https://calendly.com/sera-ai/demo?hide_gdpr_banner=1"></div>
-      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-    </div>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="footer__inner">
-    <div>
-      <a href="index.html" class="footer__logo"><img src="assets/images/sera-wordmark.png" alt="Sera" width="90" height="30"></a>
-      <p class="footer__brand-desc">AI-powered call coverage that answers every patient call, captures intake data, and delivers structured summaries, 24/7.</p>
-      <div class="footer__hipaa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Built for HIPAA &middot; BAA before go-live</div>
-      <div class="footer__social">
-        <a href="https://twitter.com/joinsera" target="_blank" rel="noopener" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-        <a href="https://linkedin.com/company/joinsera" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
-      </div>
-    </div>
-    <div>
-      <div class="footer__col-title">Product</div>
-      <div class="footer__col-links">
-        <a href="product.html">AI Call Coverage</a>
-        <a href="product.html">Voice AI Booking</a>
-        <a href="product.html">Call Summaries</a>
-        <a href="product.html">CRM Integration</a>
-        <a href="product.html">After-Hours Coverage</a>
-      </div>
-    </div>
-    <div>
-      <div class="footer__col-title">Industries</div>
-      <div class="footer__col-links">
-        <a href="solutions.html">Physical Therapy</a>
-        <a href="solutions.html">Dental Practices</a>
-        <a href="solutions.html">Med Spas</a>
-        <a href="solutions.html">Chiropractors</a>
-        <a href="solutions.html">Home Services</a>
-      </div>
-    </div>
-    <div>
-      <div class="footer__col-title">Company</div>
-      <div class="footer__col-links">
-        <a href="about.html">About</a>
-        <a href="mailto:hello@joinsera.us">Contact</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="security.html">Security</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-      </div>
-    </div>
-  </div>
-  <div class="footer__bottom">
-    <p>&copy; 2026 Sera AI. All rights reserved.</p>
-    <p>hello@joinsera.us &middot; (516) 363-3139</p>
-  </div>
-</footer>
-<script>
-const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>20)});
-</script>
+<section class="page pine"><div class="wrap split" style="align-items:start"><div><h1>See it on your kind of call</h1><p class="lead">Fifteen minutes. We'll play a customer from your trade, you listen, then you try it.</p>
+<h3 style="margin-top:44px">Want to hear it now?</h3><p>Call <a href="tel:+15163633139" style="color:#fff;font-weight:700">(516) 363-3139</a>. The demo line is currently set up as a physical therapy office, so you'll hear how Sera talks and books, not your trade yet.</p></div>
+<form class="form" id="ask"><label>Your name<input name="name" autocomplete="name" required></label><label>Business name<input name="biz" autocomplete="organization" required></label><label>Trade<select name="trade"><option>Roofing</option><option>HVAC</option><option>Plumbing</option><option>Remodeling</option><option>Detailing or tint</option><option>Something else</option></select></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Best time to call<input name="time" placeholder="After 5, weekdays"></label><button class="btn btn-go" type="submit">Write the email</button><p id="sent" role="status">This opens an email to us with your details filled in.</p></form></div></section>
+</main>
+<footer><div class="wrap">
+<div class="fcols">
+<div><a class="logo" href="index.html"><img src="assets/images/sera-wordmark.png" width="137" height="46" alt="Sera home"></a><p>AI phone answering for home service crews. Built in Valley Stream, New York.</p></div>
+<div><b>Sera</b><a href="product.html">How it works</a><a href="pricing.html">Pricing</a><a href="demo.html">Book a demo</a></div>
+<div><b>Trades</b><a href="solutions.html#roofing">Roofing</a><a href="solutions.html#hvac">HVAC</a><a href="solutions.html#plumbing">Plumbing</a><a href="solutions.html#remodeling">Remodeling</a><a href="solutions.html#detailing">Detailing</a></div>
+<div><b>Company</b><a href="about.html">About</a><a href="mailto:hello@joinsera.us">hello@joinsera.us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+</div>
+<p class="legal">&copy; 2026 Sera AI</p>
+</div></footer>
+<script src="js/site.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 (function(){
   /* ---- Settings you may want to change ---- */
   var AGENT_ID='agent_0201maqh9t6nfxsthaqa2yarmpc5'; // ElevenLabs: "Sera website demo (roofing)"
-  var CALL_SECONDS=30;                               // free demo length
+  var CALL_SECONDS=45;                               // free demo length
   var CALLS_PER_DAY=3;                               // per browser
   var BOOKING_URL='';                                // paste a Google Calendar or Calendly link here to use it for "Book a call"
   /* ----------------------------------------- */
@@ -12,6 +12,8 @@
 
   var menu=$('.menu'),nav=$('nav'),head=$('header');
   if(menu)menu.addEventListener('click',function(){var o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(o));menu.textContent=o?'Close':'Menu'});
+  document.querySelectorAll('.has').forEach(function(h){var b=h.firstElementChild,d=h.lastElementChild,o=function(v){if(innerWidth<=940)return;b.setAttribute('aria-expanded',String(v));d.style.cssText=v?'opacity:1;visibility:visible;transform:none':''};h.addEventListener('mouseenter',function(){o(true)});h.addEventListener('mouseleave',function(){o(false)});b.addEventListener('click',function(){o(b.getAttribute('aria-expanded')!=='true')});h.addEventListener('focusout',function(e){if(!h.contains(e.relatedTarget))o(false)});h.addEventListener('keydown',function(e){if(e.key==='Escape'){o(false);b.focus()}})});
+  if(menu)nav.addEventListener('click',function(e){if(e.target.closest('a')&&nav.classList.contains('open'))menu.click()});
   var edge=function(){head.classList.toggle('on',scrollY>8)};addEventListener('scroll',edge,{passive:true});edge();
   if(BOOKING_URL)document.querySelectorAll('a[href="demo.html"]').forEach(function(a){a.href=BOOKING_URL});
 
@@ -50,6 +52,8 @@
   if(build){
     var live=$('#live'),done=$('#done'),err=$('#err'),lines=$('#lines'),clock=$('#clock'),fill=$('#fill'),who=$('#who'),state=$('#state'),btn=$('#start');
     var conv=null,tick=null,ended=true,said=0;
+    var qp=new URLSearchParams(location.search),pb=(qp.get('biz')||'').slice(0,60),pt=(qp.get('town')||'').slice(0,40);
+    if(pb){build.elements.biz.value=pb;build.elements.town.value=pt;$('h2',build).textContent=pb+', your receptionist is ready'}
     var show=function(x){[build,live,done].forEach(function(e){e.hidden=e!==x})};
     var fail=function(m){err.textContent=m;err.hidden=false;btn.disabled=false;btn.textContent='Call your receptionist'};
     var today=new Date().toDateString();
@@ -58,7 +62,7 @@
     var voice=function(){return new Promise(function(ok,no){if(window.SeraVoice)return ok();var s=document.createElement('script');s.src='js/voice.js';s.onload=ok;s.onerror=no;document.head.append(s)})};
     var finish=function(why){
       if(ended)return;ended=true;cancelAnimationFrame(tick);level=0;var c=conv;conv=null;if(c)c.endSession().catch(function(){});
-      $('#doneTitle').textContent=why==='time'?"That's your 30 seconds":'Call ended';
+      $('#doneTitle').textContent=why==='time'?"That's your "+CALL_SECONDS+" seconds":'Call ended';
       $('#doneText').textContent='Want '+who.textContent+" to answer like that on your real number? Book a call and we'll set it up with you.";
       $('#again').hidden=used()>=CALLS_PER_DAY;show(done);$('#doneTitle').focus();
       btn.disabled=false;btn.textContent='Call your receptionist';

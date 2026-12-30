@@ -3,8 +3,9 @@ import json,re
 import os
 H=os.path.dirname(os.path.abspath(__file__));D=os.path.dirname(H)+'/';B='https://joinsera.us/'
 NAV=[('product.html','How it works'),('pricing.html','Pricing'),('guides.html','Guides'),('about.html','About')]
-MENU='''<div class="has"><button type="button" aria-expanded="false">Product</button><div class="drop"><a href="index.html#hear">Hear a real call<small>55 seconds, start to booked</small></a><a href="product.html">How it works<small>From setup to your first call</small></a><a href="index.html#rule">Set the rules<small>Decide what it says</small></a><a href="index.html#worth">What you're losing<small>Run your own numbers</small></a></div></div><a href="pricing.html">Pricing</a><div class="has"><button type="button" aria-expanded="false">Guides</button><div class="drop"><a href="roofing-answering-service.html">Pick an answering service<small>What to ask before you pay</small></a><a href="roofing-call-script.html">Phone script for roofers<small>What to ask, in order</small></a><a href="forward-missed-calls.html">Forward missed calls<small>Codes and settings</small></a></div></div><a href="about.html">About</a>'''
-LOGO='<a class="logo" href="index.html"><img src="assets/images/sera-wordmark.png" width="137" height="46" alt="Sera home"></a>'
+MENU='''<div class="has"><button type="button" aria-expanded="false">Product</button><div class="drop"><a href="index.html#hear">Hear a call<small>55 seconds, start to booked</small></a><a href="product.html">How it works<small>From setup to your first call</small></a><a href="index.html#rule">Set the rules<small>Decide what it says</small></a><a href="index.html#worth">What you're losing<small>Run your own numbers</small></a></div></div><a href="pricing.html">Pricing</a><div class="has"><button type="button" aria-expanded="false">Guides</button><div class="drop"><a href="roofing-answering-service.html">Pick an answering service<small>What to ask before you pay</small></a><a href="roofing-call-script.html">Phone script for roofers<small>What to ask, in order</small></a><a href="forward-missed-calls.html">Forward missed calls<small>Codes and settings</small></a></div></div><a href="about.html">About</a>'''
+LOGO='<a class="logo" href="index.html"><img src="assets/logo/sera.svg" width="97" height="44" alt="Sera home"></a>'
+LOGO2=LOGO.replace('sera.svg','sera-light.svg')
 ORG={"@type":"Organization","@id":B+"#org","name":"Sera AI","url":B,"logo":B+"apple-touch-icon.png","email":"hello@joinsera.us","founder":{"@type":"Person","name":"Aayan Imran"},"address":{"@type":"PostalAddress","addressRegion":"NY","addressCountry":"US"}}
 urls=[]
 EXTRA='\n<script src="js/page.js"></script>'
@@ -28,7 +29,8 @@ def page(f,title,desc,body,ld=None,index=True):
 <meta property="og:url" content="{u}">
 <meta property="og:image" content="{B}assets/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +52,7 @@ def page(f,title,desc,body,ld=None,index=True):
 </main>
 <footer><div class="wrap">
 <div class="cols">
-<div>{LOGO}<p>AI receptionist for roofers. Built in New York.</p></div>
+<div>{LOGO2}<p>AI receptionist for roofers. Built in New York.</p></div>
 <div><b>Sera</b><a href="index.html#try">Try it free</a><a href="product.html">How it works</a><a href="pricing.html">Pricing</a><a href="demo.html">Book a call</a></div>
 <div><b>Guides</b><a href="roofing-answering-service.html">Picking a roofing answering service</a><a href="roofing-call-script.html">Phone script for roofers</a><a href="forward-missed-calls.html">Forwarding missed calls</a></div>
 <div><b>Company</b><a href="about.html">About</a><a href="mailto:hello@joinsera.us">hello@joinsera.us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
@@ -65,7 +67,7 @@ def faq(h,qs): return f'<div class="faq"><h2>{h}</h2><div>'+''.join(f'<details><
 
 IC={'phone':'M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.5l2.800.7a2 2 0 0 1 1.700 2.100z','cal':'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4','users':'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6','rules':'M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z','search':'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5','drop':'M12 3s7 7.500 7 12a7 7 0 0 1-14 0c0-4.500 7-12 7-12z','alert':'M12 3l10 18H2zM12 10v5M12 18v.1','clock':'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2','tag':'M3 3h9l9 9-9 9-9-9zM8 8v.1','pin':'M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z','play':'M7 4l13 8-13 8z','x':'M5 5l14 14M19 5L5 19','check':'M4 12l5 5L20 6','vm':'M7 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM7 16h10'}
 def ic(n,z=18,fill=False): return f'<svg class="ic" width="{z}" height="{z}" viewBox="0 0 24 24" fill="{"currentColor" if fill else "none"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{IC[n]}"/></svg>'
-MARK='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g fill="#34D48C"><rect x="1" y="7" width="2.400" height="6" rx="1.200"/><rect x="5" y="3" width="2.400" height="14" rx="1.200"/><rect x="9" y="6" width="2.400" height="8" rx="1.200"/><rect x="13" y="1" width="2.400" height="18" rx="1.200"/><rect x="17" y="7" width="2.400" height="6" rx="1.200"/></g></svg>'
+MARK='<svg width="22" height="22" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#34D48C"/><g fill="#141C1E"><path d="M256.0 146.0L426.9 257.0L394.2 307.3L256.0 217.5L117.8 307.3L85.1 257.0Z"/><g transform="translate(256.0,146.0) scale(1,1) rotate(33)"><rect x="141.9" y="0" width="79.8" height="111.0" rx="18.0"/></g><g transform="translate(256.0,146.0) scale(-1,1) rotate(33)"><rect x="141.9" y="0" width="79.8" height="111.0" rx="18.0"/></g></g></svg>'
 def side(on,slim=False):
     it=[('phone','Calls'),('cal','Calendar'),('users','Customers'),('rules','Rules')]
     return f'<div class="side{" slim" if slim else ""}"><div class="org">{MARK}<b>Summit Roofing</b></div>'+''.join(f'<div class="it{" on" if n==on else ""}">{ic(i)}<span>{n}</span></div>' for i,n in it)+'<div class="me"><em>JH</em><span>Joe Hanley<small>Owner</small></span></div></div>'
@@ -82,9 +84,9 @@ NEW=lambda a='':f'<i class="new{" off" if a else ""}" {a} style="top:11%;height:
 
 strip=lambda s:re.sub('<[^>]+>','',s)
 faqld=lambda qs:{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":strip(a)}} for q,a in qs]}
-END='''<section class="dark end"><div class="wrap"><h2>Put it on your real number</h2><p class="lead">Book a call. We'll learn how your company answers the phone and show you Sera doing it.</p><div class="actions"><a class="btn" href="demo.html">Book a call</a><a class="btn call" href="index.html#try">Try it free</a></div></div></section>'''
+END='''<section class="end"><div class="endin"><h2>Put it on your real number</h2><p class="lead">Book a call. We'll learn how your company answers the phone and show you Sera doing it.</p><div class="actions"><a class="btn" href="demo.html">Book a call</a><a class="btn call" href="index.html#try">Try it free</a></div></div><img src="media/story/climb-p.webp" alt="" width="1000" height="1198" loading="lazy"></section>'''
 PLANS='''<div class="plans">
-<div class="plan"><h3>Free</h3><div class="num">$0</div><p>Hear Sera answer as your company.</p><ul><li>A receptionist with your company name and town</li><li>Talk to it in your browser</li><li>45 seconds a call, three calls a day</li><li>No card and no account</li></ul><a class="btn line" href="index.html#try">Try it free</a></div>
+<div class="plan"><h3>Free</h3><div class="num">$0</div><p>Hear Sera answer as your company.</p><ul><li>A receptionist with your company name and town</li><li>Call it from your phone or your browser</li><li>Two minutes by phone, 45 seconds in the browser</li><li>No card and no account</li></ul><a class="btn line" href="index.html#try">Try it free</a></div>
 <div class="plan dark"><h3>Pro</h3><div class="num">$599 <small>a month</small></div><p>Plus $1,500 one-time setup. Month to month.</p><ul><li>Answers your real phone number, day and night</li><li>Set up around your questions, towns and hours</li><li>Books visits in the times you allow</li><li>A text after every call: who, what and when</li><li>Test calls with you before it goes live</li><li>Changes when your business changes</li></ul><a class="btn" href="demo.html">Book a call</a></div></div>'''
 
 Q=[('Will callers know it\'s AI?','Sera introduces itself as an AI assistant in the demo, and says so whenever someone asks. On your own line you choose the greeting.'),
@@ -180,12 +182,12 @@ page('index.html','AI Receptionist for Roofers | Try Sera Free','Sera is an AI r
 {END}<a class="btn call pill" href="#try">{ic("phone",18,True)}Talk to Sera</a>''',[{"@type":"WebSite","name":"Sera","url":B},{"@type":"SoftwareApplication","name":"Sera","applicationCategory":"BusinessApplication","operatingSystem":"Web, phone","description":"AI receptionist for roofing companies","publisher":{"@id":B+"#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"599","priceCurrency":"USD"}]},faqld(Q)])
 
 page('product.html','How Sera Works | AI Phone Answering for Roofers','Keep your number, forward the calls you miss, and let Sera book the visit. How setup works for a roofing company.',f'''
-<section class="top"><div class="wrap"><h1>Your phone rings first. Sera takes the rest.</h1><p class="lead">No new number and no app for your crew to learn.</p></div></section>
+<section class="top"><div class="wrap pic"><div><h1>Your phone rings first. Sera takes the rest.</h1><p class="lead">No new number and no app for your crew to learn.</p><div class="actions"><a class="btn call" href="index.html#try">{ic("phone",18,True)}Call it yourself</a></div></div><img src="media/story/work-p.webp" alt="A roofer nailing shingles" width="1000" height="1198"></div></section>
 <section style="padding-top:0"><div class="wrap"><ol class="steps">
 <li><h3>Tell us how you answer</h3><p>One conversation: the work you do, the towns you cover, your hours, what counts as an emergency, and what you never want said on the phone. We write Sera's instructions from it.</p></li>
 <li><h3>Try to trip it up</h3><p>Call it before a customer does. Mumble, interrupt, ask for a price. We fix what you don't like, and it goes live when you say so.</p></li>
 <li><h3>Forward the calls you miss</h3><p>You turn on forwarding with your phone company, and we help you do it. Use it for missed calls, nights and weekends, or everything.</p></li>
-<li><h3>Get the visit on the books</h3><p>Sera asks your questions, offers a time inside your hours and logs a summary. You call back when you're on the ground.</p></li></ol></div></section>
+<li><h3>Get the visit on the books</h3><p>Sera asks your questions, offers a time inside your hours and texts you the details. You read it when you're on the ground.</p></li></ol></div></section>
 <section><div class="wrap"><h2>It knows a roofing call</h2><div class="kinds"><div><h3>Active leak</h3><p><q>Is water coming in right now, and which room?</q></p><p>Marked urgent and offered your first open time</p></div><div><h3>Storm damage</h3><p><q>Can you see sky, or is anything hanging loose?</q></p><p>Told to stay off the roof, then booked for a look</p></div><div><h3>New roof</h3><p><q>About how old is it, and is it shingle or flat?</q></p><p>Booked for an estimate</p></div><div><h3>Insurance job</h3><p><q>Have you opened a claim yet?</q></p><p>Details taken, with no promises about coverage</p></div><div><h3>Sales calls and wrong numbers</h3><p><q>What's this regarding?</q></p><p>Message taken, so your day isn't</p></div></div></div></section>
 <section class="fog"><div class="wrap after" style="align-items:start"><h2>What it won't do</h2><div class="text"><ul style="font-size:1.15rem"><li>Quote a price you haven't approved</li><li>Promise that insurance will pay</li><li>Tell anyone to climb on a roof</li><li>Pretend to be a person when someone asks</li><li>Stand in for 911</li></ul></div></div></section>
 {END}''')
@@ -198,15 +200,14 @@ page('pricing.html','Pricing | Sera AI Receptionist for Roofers','Try Sera free 
 {END}''',[faqld(PQ)])
 
 page('about.html','About Sera','Sera is built in New York by Aayan Imran.',f'''
-<section class="top"><div class="wrap"><h1>Built in New York, one roofer at a time</h1></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="text" style="max-width:700px;font-size:1.25rem">
+<section class="top"><div class="wrap pic"><div><h1>Built in New York, one roofer at a time</h1><div class="text" style="font-size:1.2rem;margin-top:30px">
 <p>I'm Aayan Imran. I live in New York. I run a mobile detailing business, and I work with my sister in construction.</p>
 <p>In both, new work starts with a phone call, and it tends to come when nobody has a free hand. I built Sera to take that call.</p>
 <p>We're starting with roofers because one missed call can be a whole roof. If you sign up, I set it up with you, and I'm the one you call when something's off.</p>
-<p><a class="go" href="mailto:hello@joinsera.us">hello@joinsera.us</a></p></div></div></section>{END}''')
+<p><a class="go" href="mailto:hello@joinsera.us">hello@joinsera.us</a></p></div></div><img src="media/story/ring-p.webp" alt="A phone ringing in an empty work truck" width="720" height="863"></div></section>{END}''')
 
 page('demo.html','Book a Call | Sera','Talk to us about putting Sera on your roofing company\'s phone.','''
-<section class="top dark"><div class="wrap book"><div><h1>Let's talk about your phone</h1><p class="lead">Tell us who answers now and which calls get away. We'll show you Sera handling yours, without the time limit.</p><p style="margin-top:34px">Haven't tried it yet? <a href="index.html#try" style="color:#fff;font-weight:600">Talk to Sera first</a></p></div>
+<section class="top dark"><div class="wrap book"><div><h1>Let's talk about your phone</h1><p class="lead">Tell us who answers now and which calls get away. We'll show you Sera handling yours, without the time limit.</p><p style="margin-top:34px">Haven't heard it yet? Call the demo at <a href="tel:+15163633139" style="color:#fff;font-weight:600;white-space:nowrap">(516) 363-3139</a></p></div>
 <form class="form" id="ask"><label style="margin-top:0">Your name<input name="name" autocomplete="name" required></label><label>Company<input name="biz" autocomplete="organization" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label><label>Best time to call<input name="time" placeholder="After 5, weekdays"></label><button class="btn" type="submit">Write the email</button><p id="sent" role="status">This opens an email to us with your details filled in.</p></form></div></section>''')
 
 G=[('roofing-answering-service.html','How to pick a roofing answering service','Voicemail, a live service or AI: what each one does well, and what to ask before you pay.'),

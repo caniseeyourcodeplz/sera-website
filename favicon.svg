@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <polygon points="50,2 93,26 93,74 50,98 7,74 7,26" fill="#1B2444"/>
-  <path d="M30,28 L68,28 L68,42 L58,42 L50,58 L68,58 L68,72 L30,72 L30,58 L42,58 L50,42 L30,42 Z" fill="white"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="104" fill="#34D48C"/><g fill="#141C1E" transform="translate(256 256) scale(1.12) translate(-256 -256)"><path d="M256.0 146.0L426.9 257.0L394.2 307.3L256.0 217.5L117.8 307.3L85.1 257.0Z"/><g transform="translate(256.0,146.0) scale(1,1) rotate(33)"><rect x="141.9" y="0" width="79.8" height="111.0" rx="18.0"/></g><g transform="translate(256.0,146.0) scale(-1,1) rotate(33)"><rect x="141.9" y="0" width="79.8" height="111.0" rx="18.0"/></g></g></svg>

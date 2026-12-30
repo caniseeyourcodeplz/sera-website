@@ -3,7 +3,7 @@
   var AGENT_ID='agent_0201maqh9t6nfxsthaqa2yarmpc5'; // ElevenLabs: "Sera website demo (roofing)"
   var CALL_SECONDS=45;                               // free demo length
   var CALLS_PER_DAY=3;                               // per browser
-  var PHONE_LINE='';                                 // demo phone number, like +15165550100. Blank shows only the photo on the live site
+  var PHONE_LINE='+15163633139';                                 // demo phone number, like +15165550100. Blank shows only the photo on the live site
   var BOOKING_URL='';                                // paste a Google Calendar or Calendly link here to use it for "Book a call"
   /* ----------------------------------------- */
 

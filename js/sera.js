@@ -34,7 +34,7 @@
     var lay=function(){
       var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=art.width=Math.round(W*d);cv.height=art.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);ax.setTransform(d,0,0,d,0,0);
       cells=[];var rowH=38,seed=11,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
-      ax.fillStyle='#1B252B';ax.fillRect(0,0,W,H);
+      ax.fillStyle='#0E1F4D';ax.fillRect(0,0,W,H);
       for(var y=-6,row=0;y<H+rowH;y+=rowH,row++){var x=-rnd()*80,up=rnd()>.5;while(x<W){var w=up?34+rnd()*42:22+rnd()*46,v=rnd(),g=(up?50:41)+Math.round(v*17),bl=v>.8?9:3;
         cells.push({x:x,y:y,w:w,h:rowH,up:up,c:'rgb('+(g-6)+','+(g+7)+','+(g+13+bl)+')',p:rnd()});x+=w;up=!up}}
       /* laminated shingles: each course sits over the one below, raised tabs throw a shadow */
@@ -47,7 +47,7 @@
     };
     var soft=0,seen=true;
     var paint=function(t){
-      soft+=(level-soft)*.18;cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.drawImage(art,0,0,W,H);cx.globalCompositeOperation='overlay';cx.fillStyle='#34F0A0';
+      soft+=(level-soft)*.18;cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.drawImage(art,0,0,W,H);cx.globalCompositeOperation='overlay';cx.fillStyle='#FFB020';
       var mx=W/2,my=H/2,far=Math.hypot(mx,my);
       for(var i=0;i<cells.length;i++){var c=cells[i],dx=c.x+c.w/2-mx,dy=(c.y+19-my)*1.5,dist=Math.hypot(dx,dy)/far;
         var lit=soft>.01?Math.max(0,Math.min(1,(soft*1.9-dist*.75)*(.5+.5*Math.sin(dist*15-t/260+c.p*1.4))*1.6)):0,idle=c.p>.972?.3+.3*Math.sin(t/1100+c.p*400):0,g=Math.max(lit,idle);
@@ -110,7 +110,7 @@
           if(left<=0)return finish('time');
           var n=Math.ceil(left);if(n!==said){said=n;clock.textContent=n}
           fill.style.transform='scaleX('+left/CALL_SECONDS+')';
-          try{var iv=Math.min(1,conv.getInputVolume()*2.4),mb=mic.children;for(var z=0;z<mb.length;z++){mb[z].style.height=4+16*iv*(.45+.55*Math.abs(Math.sin(performance.now()/90+z*1.7)))+'px';mb[z].style.background=iv>.06?'#0A7A4A':'#A9B7BB'}level=Math.min(1,Math.max(conv.getOutputVolume()*2.2,conv.getInputVolume()*1.5))}catch(x){level=.2}
+          try{var iv=Math.min(1,conv.getInputVolume()*2.4),mb=mic.children;for(var z=0;z<mb.length;z++){mb[z].style.height=4+16*iv*(.45+.55*Math.abs(Math.sin(performance.now()/90+z*1.7)))+'px';mb[z].style.background=iv>.06?'#1F4FD8':'#A9B5D8'}level=Math.min(1,Math.max(conv.getOutputVolume()*2.2,conv.getInputVolume()*1.5))}catch(x){level=.2}
           tick=requestAnimationFrame(run)};
         run();
       }catch(x){console.warn('Sera demo:',x);ended=true;show(build);fail("Sera couldn't pick up just now. Try again in a minute, or book a call with us.")}

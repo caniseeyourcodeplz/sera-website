@@ -3,6 +3,7 @@
   var AGENT_ID='agent_0201maqh9t6nfxsthaqa2yarmpc5'; // ElevenLabs: "Sera website demo (roofing)"
   var CALL_SECONDS=45;                               // free demo length
   var CALLS_PER_DAY=3;                               // per browser
+  var PHONE_LINE='';                                 // demo phone number, like +15165550100. Blank shows only the photo on the live site
   var BOOKING_URL='';                                // paste a Google Calendar or Calendly link here to use it for "Book a call"
   /* ----------------------------------------- */
 
@@ -16,6 +17,13 @@
   if(menu)nav.addEventListener('click',function(e){if(e.target.closest('a')&&nav.classList.contains('open'))menu.click()});
   var edge=function(){head.classList.toggle('on',scrollY>8)};addEventListener('scroll',edge,{passive:true});edge();
   if(BOOKING_URL)document.querySelectorAll('a[href="demo.html"]').forEach(function(a){a.href=BOOKING_URL});
+
+  /* ---- The demo phone number ---- */
+  var line=$('#line');
+  if(line){var local=/^(localhost|127\.0\.0\.1|)$/.test(location.hostname),num=PHONE_LINE||(local?'+15165550100':'');
+    if(num){var nice='('+num.slice(2,5)+') '+num.slice(5,8)+'-'+num.slice(8);$('#dial').textContent=nice;$('#soon').hidden=!!PHONE_LINE;if(PHONE_LINE)$('#dial').href=$('#dialbtn').href='tel:'+num}
+    else $('#two').classList.add('one')}
+  var bg=$('.open video');if(bg&&calm){bg.removeAttribute('autoplay');bg.pause()}
 
   /* ---- The roof: shingles that light up with whoever is talking ---- */
   var level=0; // 0 to 1, set by the call
@@ -59,7 +67,7 @@
     var label=function(x){$('span',btn).textContent=x},mic=$('#mic'),heard=[],began=0;for(var q=0;q<14;q++)mic.append(document.createElement('i'));
     var conv=null,tick=null,ended=true,said=0;
     var qp=new URLSearchParams(location.search),pb=(qp.get('biz')||'').slice(0,60),pt=(qp.get('town')||'').slice(0,40);
-    if(pb){build.elements.biz.value=pb;build.elements.town.value=pt;$('h2',build).textContent=pb+', your receptionist is ready'}
+    if(pb){build.elements.biz.value=pb;build.elements.town.value=pt;$('h3',build).textContent=pb+', your receptionist is ready'}
     var show=function(x){[build,live,done].forEach(function(e){e.hidden=e!==x})};
     var fail=function(m){err.textContent=m;err.hidden=false;btn.disabled=false;label('Call your receptionist')};
     var today=new Date().toDateString();

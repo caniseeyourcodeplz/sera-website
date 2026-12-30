@@ -450,3 +450,76 @@ summary{font-size:1.1rem}
 @media(max-width:600px){.flips{grid-template-columns:1fr;gap:12px}.flip{height:210px}}
 @media(prefers-reduced-motion:reduce){.turn{height:auto;padding:0}.flip .in{transition:none!important}}
 .film .screen{min-height:0}
+
+/* ---------- real footage: opening, call cards, ring to roof ---------- */
+.open{position:relative;padding:0;height:calc(100svh - 78px);min-height:560px;max-height:980px;overflow:hidden;background:#CFD3D8}
+.open .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.open .wrap{position:relative;padding-top:clamp(36px,7.5vh,84px)}
+.open h1{max-width:12ch;font-size:clamp(3rem,6.6vw,6.2rem)}
+.open .lead{color:var(--ink);max-width:33ch;margin-top:20px}
+.btn.glass{background:rgba(255,255,255,.86);border-color:transparent;color:var(--ink)}.btn.glass:hover{background:#fff}
+#try{padding-top:104px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px;align-items:stretch}
+.one .linein,.one .dialcard::after{display:none}
+.two .desk{max-width:none;box-shadow:none;border:1px solid var(--line);border-radius:28px;padding:36px}
+.two h3{font-family:var(--head);font-weight:400;font-size:2.1rem;line-height:1.05;letter-spacing:-.035em}
+.dialcard{position:relative;border-radius:28px;overflow:hidden;background:#141C1E;color:#D5DEE1;min-height:600px;display:flex;align-items:flex-end}
+.dialcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 46%}
+.dialcard::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,17,19,0) 30%,rgba(12,17,19,.86) 62%,#0E1416 88%)}
+.linein{position:relative;z-index:1;padding:36px;width:100%}
+.dialcard h3{color:#fff}.dialcard p{margin-top:10px}.dialcard .small{font-size:.92rem;line-height:1.45;margin-top:16px;color:#A9B7BB}
+.dialcard .num{display:block;margin:20px 0 18px;color:#fff;text-decoration:none;font-size:clamp(2.1rem,4vw,3.2rem);letter-spacing:-.045em;line-height:1;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dialcard .btn{display:none;width:100%}.dialcard .chip{display:inline-block;margin-bottom:14px}.dialcard .chip[hidden]{display:none}
+@media(hover:none) and (pointer:coarse){.dialcard .btn{display:flex}}
+
+.story{padding:0;height:560vh;background:#0E1416;color:#B9C7CC}
+.hold{position:sticky;top:78px;height:calc(100vh - 78px);height:calc(100svh - 78px);display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.reel{order:2;position:relative;overflow:hidden}
+.shot{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .55s}
+.shot.on{opacity:1}
+.shot video{width:100%;height:100%;object-fit:cover;display:block}
+.shot:nth-child(1) video{object-position:50% 72%}.shot:nth-child(5) video{object-position:50% 12%}.shot:nth-child(4) video{object-position:50% 45%}
+.tell{padding:clamp(40px,9vh,96px) 48px clamp(40px,8vh,80px) max(28px,calc((100vw - 1180px)/2 + 28px));display:flex;flex-direction:column}
+.tell h2{color:#fff;font-size:clamp(1.5rem,2vw,1.9rem);letter-spacing:-.02em}
+.beats{position:relative;flex:1}
+.beat{position:absolute;left:0;right:0;bottom:36px;opacity:0;transform:translateY(26px);transition:opacity .4s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.beat.on{opacity:1;transform:none}.beat.was{transform:translateY(-20px)}
+.beat time{font-size:1.02rem;font-variant-numeric:tabular-nums}
+.beat h3{font-family:var(--head);font-weight:400;color:#fff;font-size:clamp(2.7rem,5vw,4.9rem);line-height:.98;letter-spacing:-.045em;margin:12px 0 18px;max-width:11ch}
+.beat p{font-size:1.2rem;max-width:32ch}
+.ticks{list-style:none;display:flex;gap:7px}.ticks li{height:4px;flex:0 1 54px;border-radius:9px;background:#34434A;transition:background .3s}.ticks li.on,.ticks li.was{background:#fff}
+.over{position:absolute;left:28px;right:28px;bottom:34px;max-width:440px}
+.shot .over > *{opacity:0;transform:translateY(16px);transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.shot.on .over > *{opacity:1;transform:none;transition-delay:.45s}.shot.on .talk2 .s{transition-delay:1.5s}
+.talk2{display:flex;flex-direction:column;gap:10px;color:var(--ink);font-size:1.06rem;line-height:1.35}
+.talk2 p{padding:12px 17px;border-radius:20px;max-width:88%}.talk2 .c{background:#fff}.talk2 .s{background:var(--call);align-self:flex-end}
+.note3{background:rgba(250,251,251,.95);color:var(--ink);border-radius:22px;padding:15px 19px 18px;line-height:1.4;opacity:0;transition:opacity .4s .3s}.shot.on .note3{opacity:1}
+.note3 small,.sms small{display:flex;justify-content:space-between;color:#5D6B70;font-size:.88rem;margin-bottom:6px}
+.note3 p b,.sms p b{display:block}
+.sms{margin-top:auto;background:var(--fog);border-radius:18px;padding:13px 17px 15px;line-height:1.42;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}.sms.off{opacity:0;transform:translateY(20px)}
+.ui .sms small{display:flex;color:#5D6B70}
+
+@media(max-width:940px){
+  .two{grid-template-columns:1fr}.one .dialcard{min-height:0;aspect-ratio:4/3}.dialcard{min-height:560px}
+}
+@media(max-width:760px){
+  .open{height:calc(100svh - 78px);min-height:600px}.open .bg{object-position:50% 100%}
+  .open .wrap{padding-top:34px}.open h1{font-size:clamp(3rem,14.4vw,4.2rem)}.open .lead{font-size:1.2rem;margin-top:16px}.open .actions{margin-top:22px;gap:10px}
+  #try{padding-top:76px}.two{margin-top:32px}.two .desk,.linein{padding:26px 22px}
+  .hold{display:block}.reel{position:absolute;inset:0}
+  .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,17,19,.5),rgba(12,17,19,0) 20%,rgba(12,17,19,0) 42%,rgba(12,17,19,.88) 74%,#0E1416)}
+  .tell{position:absolute;inset:0;padding:22px 20px calc(26px + env(safe-area-inset-bottom))}
+  .tell h2{font-size:1.35rem}.beat{bottom:26px}.beat h3{font-size:clamp(2.5rem,11.5vw,3.3rem);margin:8px 0 10px}.beat p{font-size:1.08rem;color:#D5DEE1}
+  .over{left:20px;right:20px;bottom:auto;top:78px;z-index:1}
+  .shot:nth-child(1) video{object-position:34% 100%}
+}
+@media(max-width:600px){.pill{width:60px;min-height:60px;padding:0;font-size:0;gap:0}.pill svg{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){.shot,.beat,.over *{transition:none!important}}
+.dialcard img{object-position:30% 100%}.shot{background:#0E1416}
+.film .ui .facts dt,.film .ui .facts dd{padding:14px 0;font-size:15px}.film .sms{margin-top:22px;font-size:15px;padding:16px 20px 18px}
+@media(max-width:760px){
+  .open{display:flex}.open .wrap{display:flex;flex-direction:column;width:100%;padding-bottom:22px}.open .actions{margin-top:auto}
+  .shot:nth-child(1) video{object-position:34% 100%;transform:translateY(-17%) scale(1.5);transform-origin:32% 100%}
+}
+@media(max-width:600px){.dialcard img{transform:translateY(-20%) scale(1.3);transform-origin:34% 100%}}
+.open::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(rgba(214,217,222,.7),rgba(214,217,222,0) 46%)}.open .wrap{z-index:2}

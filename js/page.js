@@ -6,8 +6,9 @@
   var once=function(el,f,th){if(!IO)return f();var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();f()}},{threshold:th||.3});o.observe(el)};
 
   $$('.rv').forEach(function(e){once(e,function(){e.classList.add('in')},.12)});
-  var pill=$('.pill'),hero=$('.roof');
-  if(pill&&hero&&IO)new IntersectionObserver(function(e){pill.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(hero);
+  var pill=$('.pill');
+  if(pill&&IO){var near={},po=new IntersectionObserver(function(es){es.forEach(function(e){near[e.target.id||e.target.className]=e.isIntersecting});pill.classList.toggle('on',!Object.keys(near).some(function(k){return near[k]}))});
+    ['.open','#try','#how','#hear','.end','footer'].forEach(function(q){var e=$(q);if(e)po.observe(e)})}
 
   /* ---- Film: a real recorded call with the screen drawn in time with it ---- */
   var film=$('#film');
@@ -50,11 +51,16 @@
     c.addEventListener('click',function(){t=true;f(!c.classList.contains('on'))});
     if(IO&&!calm){var fo=new IntersectionObserver(function(e){if(e[0].isIntersecting){fo.disconnect();setTimeout(function(){if(!t){f(true);setTimeout(function(){if(!t)f(false)},2600)}},700+(i%3)*320)}},{rootMargin:'0px 0px -34% 0px',threshold:.5});fo.observe(c)}});
 
-  /* ---- Walkthrough ---- */
-  var steps=$$('.step');
-  if(steps.length&&IO){var scenes=$$('.scene');
-    var set=function(i){steps.forEach(function(s,k){s.classList.toggle('on',k===i)});scenes.forEach(function(s,k){s.classList.toggle('on',k===i)})};set(0);
-    var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(steps.indexOf(e.target))})},{rootMargin:innerWidth<940?'-62% 0px -30% 0px':'-48% 0px -48% 0px'});steps.forEach(function(s){o.observe(s)})}
+  /* ---- From ring to roof: scrolling moves through the day ---- */
+  var story=$('#how');
+  if(story){var shots=$$('.shot',story),beats=$$('.beat',story),ticks=$$('.ticks li',story),at=-1,awake=false;
+    var vid=function(i){return shots[i]&&$('video',shots[i])};
+    var load2=function(i){var v=vid(i);if(v&&!v.src){v.src=v.dataset.src;v.load()}};
+    var go2=function(i){if(i===at)return;at=i;[shots,beats,ticks].forEach(function(l){l.forEach(function(e,k){e.classList.toggle('on',k===i);e.classList.toggle('was',k<i)})});play2()};
+    var play2=function(){shots.forEach(function(s,k){var v=vid(k);if(k===at&&awake&&!calm){load2(k);load2(k+1);if(!v.loop)v.currentTime=0;var pr=v.play();if(pr)pr.catch(function(){})}else if(!v.paused)v.pause()})};
+    var spot=function(){var r=story.getBoundingClientRect(),k=Math.max(0,Math.min(.999,-r.top/Math.max(1,r.height-innerHeight)));go2(Math.floor(k*shots.length))};
+    addEventListener('scroll',spot,{passive:true});addEventListener('resize',spot);spot();
+    if(IO)new IntersectionObserver(function(e){awake=e[0].isIntersecting;play2()},{rootMargin:'300px'}).observe(story);else{awake=true;play2()}}
 
   /* ---- Same storm, two phones ---- */
   var duel=$('#duel');

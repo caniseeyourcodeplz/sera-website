@@ -553,3 +553,4 @@ footer{background:#0E1F4D}.fine{border-color:#2A3C74}
 .bar i{background:var(--brand)}
 .logo img{height:42px;margin:0}footer .logo img{height:54px}
 .replay{color:#fff}
+.turn{margin-top:0;background:linear-gradient(#fff,#E4E9EB 60vh)}

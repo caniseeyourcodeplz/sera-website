@@ -60,7 +60,7 @@ def page(f,title,desc,body,ld=None,index=True):
 </div>
 <p class="fine">&copy; 2026 Sera AI</p>
 </div></footer>
-<script src="js/sera.js"></script>{EXTRA if f in ("index.html","link.html") else ""}
+<script src="js/sera.js"></script>{EXTRA if f in ("index.html","link.html","product.html") else ""}
 </body>
 </html>
 ''')
@@ -184,7 +184,8 @@ page('index.html','AI Receptionist for Roofers | Try Sera Free','Sera is an AI r
 
 page('product.html','How Sera Works | AI Phone Answering for Roofers','Keep your number, forward the calls you miss, and let Sera book the visit. How setup works for a roofing company.',f'''
 <section class="top"><div class="wrap pic"><div><h1>Your phone rings first. Sera takes the rest.</h1><p class="lead">No new number and no app for your crew to learn.</p><div class="actions"><a class="btn call" href="index.html#try">{ic("phone",18,True)}Call it yourself</a></div></div><img src="media/story/work-p.webp" alt="A roofer nailing shingles" width="1000" height="1198"></div></section>
-<section style="padding-top:0"><div class="wrap"><ol class="steps">
+<section class="turn" id="turn"><div class="stick"><canvas id="model" role="img" aria-label="A miniature house turning slowly while a roofer finishes the roof, then stands on the ridge reading his phone"></canvas><div class="wrap lines3"><p>You stay on the roof.</p><p>The phone stays in the truck.</p><p>Sera keeps picking up.</p><p>Roof's done. So is tomorrow's schedule.</p></div></div></section>
+<section><div class="wrap"><ol class="steps">
 <li><h3>Tell us how you answer</h3><p>One conversation: the work you do, the towns you cover, your hours, what counts as an emergency, and what you never want said on the phone. We write Sera's instructions from it.</p></li>
 <li><h3>Try to trip it up</h3><p>Call it before a customer does. Mumble, interrupt, ask for a price. We fix what you don't like, and it goes live when you say so.</p></li>
 <li><h3>Forward the calls you miss</h3><p>You turn on forwarding with your phone company, and we help you do it. Use it for missed calls, nights and weekends, or everything.</p></li>

@@ -1,4 +1,4 @@
-/* Sera. One stylesheet for every page. Blueprint colors: blue does things, amber is Sera talking. */
+/* Toolbelle. One stylesheet for every page. Blueprint colors: blue does things, amber is Toolbelle talking. */
 :root{--head:"Gelasio",Georgia,serif;--text:"Arimo","Helvetica Neue",Helvetica,Arial,sans-serif;--ink:#0E1F4D;--soft:#55618A;--line:#DCE3F4;--fog:#EEF3FF;--slate:#0E1F4D;--slate-2:#2A3C74;--slate-text:#B9C4E4;--brand:#1F4FD8;--brand-2:#173FB3;--call:#FFB020;--call-deep:#1F4FD8;--copper:#8A4B00;--r:14px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}

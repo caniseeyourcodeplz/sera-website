@@ -1,6 +1,7 @@
 (function(){
   /* ---- Settings you may want to change ---- */
-  var AGENT_ID='agent_0201maqh9t6nfxsthaqa2yarmpc5'; // ElevenLabs: "Sera website demo (roofing)"
+  var MAIL=document.querySelector('footer a[href^="mailto:"]').getAttribute('href');
+  var AGENT_ID='agent_0201maqh9t6nfxsthaqa2yarmpc5'; // ElevenLabs: "Toolbelle website demo (roofing)"
   var CALL_SECONDS=45;                               // free demo length
   var CALLS_PER_DAY=3;                               // per browser
   var PHONE_LINE='+15163633139';                                 // demo phone number, like +15165550100. Blank shows only the photo on the live site
@@ -71,9 +72,9 @@
     var show=function(x){[build,live,done].forEach(function(e){e.hidden=e!==x})};
     var fail=function(m){err.textContent=m;err.hidden=false;btn.disabled=false;label('Call your receptionist')};
     var today=new Date().toDateString();
-    var used=function(){var s=(store('sera-calls')||'').split('|');return s[0]===today?+s[1]||0:0};
+    var used=function(){var s=(store('tb-calls')||'').split('|');return s[0]===today?+s[1]||0:0};
     var add=function(c,x){var h=$('.hint',lines);if(h&&c==='you')h.remove();var li=document.createElement('li');li.className=c;li.textContent=x;lines.append(li);lines.scrollTop=lines.scrollHeight};
-    var voice=function(){return new Promise(function(ok,no){if(window.SeraVoice)return ok();var s=document.createElement('script');s.src='js/voice.js';s.onload=ok;s.onerror=no;document.head.append(s)})};
+    var voice=function(){return new Promise(function(ok,no){if(window.DemoVoice)return ok();var s=document.createElement('script');s.src='js/voice.js';s.onload=ok;s.onerror=no;document.head.append(s)})};
     var finish=function(why){
       if(ended)return;ended=true;cancelAnimationFrame(tick);level=0;var c=conv;conv=null;if(c)c.endSession().catch(function(){});
       $('#doneTitle').textContent=why==='time'?"That's your "+CALL_SECONDS+" seconds":'Call ended';
@@ -86,24 +87,24 @@
     build.addEventListener('submit',async function(e){
       e.preventDefault();err.hidden=true;
       if(used()>=CALLS_PER_DAY)return fail("You've used today's free calls. Book a call with us and you can test it for as long as you like.");
-      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return fail("This browser can't use the microphone here. Try Chrome or Safari on joinsera.us.");
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return fail("This browser can't use the microphone here. Try this page in Chrome or Safari.");
       var f=build.elements,clean=function(s,n){return s.replace(/[^\p{L}\p{N} &'.,\-]/gu,'').trim().slice(0,n)};
       var name=clean(f.biz.value,60),town=clean(f.town.value,40);
       if(!name||!town)return fail('Add your company name and town first.');
-      store('sera-biz',name);btn.disabled=true;label('Connecting...');
+      store('tb-biz',name);btn.disabled=true;label('Connecting...');
       try{(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(function(t){t.stop()})}
-      catch(x){return fail('Sera needs your microphone to hear you. Allow it in your browser, then try again.')}
+      catch(x){return fail('Toolbelle needs your microphone to hear you. Allow it in your browser, then try again.')}
       try{
         await voice();
         lines.replaceChildren();add('hint',"Pretend you're a customer. Try: \u201CThere's water coming through my ceiling.\u201D");
-        who.textContent=name;state.textContent='Sera is answering';clock.textContent=CALL_SECONDS;fill.style.transform='scaleX(1)';said=0;ended=false;heard=[];
-        conv=await SeraVoice.start({agentId:AGENT_ID,connectionType:'websocket',
+        who.textContent=name;state.textContent='Toolbelle is answering';clock.textContent=CALL_SECONDS;fill.style.transform='scaleX(1)';said=0;ended=false;heard=[];
+        conv=await DemoVoice.start({agentId:AGENT_ID,connectionType:'websocket',
           dynamicVariables:{business_name:name,town:town,trade:f.trade.value},
           onMessage:function(m){var t=(m.message||m.text||'').trim();if(/[\p{L}\p{N}]/u.test(t)){if((m.role||m.source)==='user')heard.push(t);add((m.role||m.source)==='user'?'you':'them',t)}},
-          onModeChange:function(m){state.textContent=m.mode==='speaking'?'Sera is talking':'Sera is listening'},
-          onError:function(m){console.warn('Sera demo:',m)},
+          onModeChange:function(m){state.textContent=m.mode==='speaking'?'Toolbelle is talking':'Toolbelle is listening'},
+          onError:function(m){console.warn('Toolbelle demo:',m)},
           onDisconnect:function(){finish('end')}});
-        store('sera-calls',today+'|'+(used()+1));if(ended)return;show(live);
+        store('tb-calls',today+'|'+(used()+1));if(ended)return;show(live);
         var t0=began=performance.now();
         var run=function(){
           if(ended)return;var left=CALL_SECONDS-(performance.now()-t0)/1000;
@@ -113,7 +114,7 @@
           try{var iv=Math.min(1,conv.getInputVolume()*2.4),mb=mic.children;for(var z=0;z<mb.length;z++){mb[z].style.height=4+16*iv*(.45+.55*Math.abs(Math.sin(performance.now()/90+z*1.7)))+'px';mb[z].style.background=iv>.06?'#1F4FD8':'#A9B5D8'}level=Math.min(1,Math.max(conv.getOutputVolume()*2.2,conv.getInputVolume()*1.5))}catch(x){level=.2}
           glow+=(level-glow)*.22;if(orb)orb.style.setProperty('--lv',glow.toFixed(3));tick=requestAnimationFrame(run)};
         run();
-      }catch(x){console.warn('Sera demo:',x);ended=true;show(build);fail("Sera couldn't pick up just now. Try again in a minute, or book a call with us.")}
+      }catch(x){console.warn('Toolbelle demo:',x);ended=true;show(build);fail("Toolbelle couldn't pick up just now. Try again in a minute, or book a call with us.")}
     });
     $('#hang').addEventListener('click',function(){finish('end')});
     $('#again').addEventListener('click',function(){show(build);build.elements.biz.focus()});
@@ -126,8 +127,8 @@
     [m,w,v].forEach(function(i){i.addEventListener('input',calc)});calc()}
 
   var ask=$('#ask');
-  if(ask){var b=store('sera-biz');if(b)ask.elements.biz.value=b;
+  if(ask){var b=store('tb-biz');if(b)ask.elements.biz.value=b;
     ask.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return ask.elements[n].value};
-      location.href='mailto:hello@joinsera.us?subject='+encodeURIComponent('Book a call: '+g('biz'))+'&body='+encodeURIComponent('Name: '+g('name')+'\nCompany: '+g('biz')+'\nPhone: '+g('phone')+'\nBest time: '+g('time'));
-      $('#sent').textContent="Your email app should be open with the details filled in. Press send there. If nothing opened, email hello@joinsera.us."})}
+      location.href=MAIL+'?subject='+encodeURIComponent('Book a call: '+g('biz'))+'&body='+encodeURIComponent('Name: '+g('name')+'\nCompany: '+g('biz')+'\nPhone: '+g('phone')+'\nBest time: '+g('time'));
+      $('#sent').textContent="Your email app should be open with the details filled in. Press send there. If nothing opened, email "+MAIL.slice(7)+"."})}
 })();

@@ -14,6 +14,7 @@ def page(f,title,desc,body,ld=None,index=True):
     u=B+('' if f=='index.html' else f)
     if index: urls.append(u)
     graph=[ORG]+(ld or [])
+    body=re.sub(r'>[^<]+',lambda m:re.sub(r"(?<=\w)'(?=\w)",'\u2019',m.group(0)),body)
     nav=MENU.replace('href="'+f+'"','href="'+f+'" aria-current=page')
     open(D+f,'w').write(f'''<!DOCTYPE html>
 <html lang="en">
@@ -35,7 +36,7 @@ def page(f,title,desc,body,ld=None,index=True):
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600&family=Gelasio:wght@500&display=swap">
 <link rel="stylesheet" href="css/sera.css">
 <script>document.documentElement.className="js"</script>
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False)}</script>
@@ -111,10 +112,11 @@ page('index.html','AI Receptionist for Roofers | Try Sera Free','Sera is an AI r
 
 <section id="try"><div class="wrap"><div class="rv"><h2>Go ahead, give it a call</h2><p class="lead">Tell it your company name and it answers like it works for you. Then act like a customer with a leak.</p></div>
 <div class="two" id="two">
-<div class="dialcard" id="line"><img src="media/story/ring.webp" alt="" width="720" height="1280" loading="lazy"><div class="linein"><span class="chip" id="soon" hidden>Preview. Number not connected yet</span><h3>Call it from your phone</h3><p>A real number, a real call. About two minutes.</p><a class="num" id="dial" href="#try"></a><a class="btn call" id="dialbtn" href="#try">{ic("phone",18,True)}<span>Call now</span></a><p class="small">This is a demo line, so nothing gets booked. We keep a written transcript but no audio. <a href="privacy.html">Privacy</a></p></div></div>
+<div class="dialcard" id="line"><img src="media/story/ring.webp" alt="" width="720" height="1280" loading="lazy"><div class="linein"><span class="chip" id="soon" hidden>Preview. Number not connected yet</span><h3>Call from your phone</h3><p>A real number, a real call. About two minutes.</p><a class="num" id="dial" href="#try"></a><a class="btn call" id="dialbtn" href="#try">{ic("phone",18,True)}<span>Call now</span></a><p class="small">This is a demo line, so nothing gets booked. We keep a written transcript but no audio. <a href="privacy.html">Privacy</a></p></div></div>
 <div class="desk">
-<form id="build"><h3>Talk to it right here</h3>
-<p>Type in your company and it answers as you.</p>
+<form id="build"><h3>Call from your browser</h3>
+<p>Your roof's leaking. Type in your company, then call it like a customer would.</p>
+<div class="voice" aria-hidden="true"><i></i><i></i><i></i></div>
 <label>Company name<input name="biz" maxlength="60" autocomplete="organization" placeholder="Summit Roofing" required></label>
 <div class="pair"><label>Town<input name="town" maxlength="40" autocomplete="address-level2" placeholder="Your town" required></label>
 <label>Work<select name="trade"><option value="roofing">Roofing</option><option value="roofing and siding">Roofing and siding</option><option value="roofing and gutters">Roofing and gutters</option><option value="general contracting">General contracting</option></select></label></div>
@@ -122,7 +124,7 @@ page('index.html','AI Receptionist for Roofers | Try Sera Free','Sera is an AI r
 <p class="err small" id="err" role="alert" hidden></p>
 <p class="small">45 seconds, using your microphone. We keep a written transcript but no audio. <a href="privacy.html">Privacy</a></p></form>
 <div id="live" hidden><div class="onair"><div><h3 id="who"></h3><p id="state" aria-live="polite"></p></div><div class="clock" aria-label="Seconds left"><span id="clock">45</span></div></div>
-<div class="bar"><i id="fill"></i></div><ol class="lines" id="lines" aria-live="polite"></ol>
+<div class="voice" id="voice" aria-hidden="true"><i></i><i></i><i></i></div><div class="bar"><i id="fill"></i></div><ol class="lines" id="lines" aria-live="polite"></ol>
 <div class="mic"><span id="mic" aria-hidden="true"></span><span>Your microphone</span></div><button class="btn" id="hang" type="button">{ic("phone",18,True)}Hang up</button></div>
 <div id="done" hidden><h3 id="doneTitle" tabindex="-1"></h3><p id="doneText"></p><dl class="note2" id="note2"></dl>
 <a class="btn" href="demo.html">Book a call</a><button class="btn line" id="again" type="button" style="margin-top:12px">Call it again</button></div>

@@ -65,7 +65,7 @@
   if(build){
     var live=$('#live'),done=$('#done'),err=$('#err'),lines=$('#lines'),clock=$('#clock'),fill=$('#fill'),who=$('#who'),state=$('#state'),btn=$('#start');
     var label=function(x){$('span',btn).textContent=x},mic=$('#mic'),heard=[],began=0;for(var q=0;q<14;q++)mic.append(document.createElement('i'));
-    var conv=null,tick=null,ended=true,said=0;
+    var conv=null,tick=null,ended=true,said=0;var orb=$('#voice'),glow=0;
     var qp=new URLSearchParams(location.search),pb=(qp.get('biz')||'').slice(0,60),pt=(qp.get('town')||'').slice(0,40);
     if(pb){build.elements.biz.value=pb;build.elements.town.value=pt;$('h3',build).textContent=pb+', your receptionist is ready'}
     var show=function(x){[build,live,done].forEach(function(e){e.hidden=e!==x})};
@@ -111,7 +111,7 @@
           var n=Math.ceil(left);if(n!==said){said=n;clock.textContent=n}
           fill.style.transform='scaleX('+left/CALL_SECONDS+')';
           try{var iv=Math.min(1,conv.getInputVolume()*2.4),mb=mic.children;for(var z=0;z<mb.length;z++){mb[z].style.height=4+16*iv*(.45+.55*Math.abs(Math.sin(performance.now()/90+z*1.7)))+'px';mb[z].style.background=iv>.06?'#1F4FD8':'#A9B5D8'}level=Math.min(1,Math.max(conv.getOutputVolume()*2.2,conv.getInputVolume()*1.5))}catch(x){level=.2}
-          tick=requestAnimationFrame(run)};
+          glow+=(level-glow)*.22;if(orb)orb.style.setProperty('--lv',glow.toFixed(3));tick=requestAnimationFrame(run)};
         run();
       }catch(x){console.warn('Sera demo:',x);ended=true;show(build);fail("Sera couldn't pick up just now. Try again in a minute, or book a call with us.")}
     });

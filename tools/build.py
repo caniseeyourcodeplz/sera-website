@@ -1,7 +1,7 @@
 # Builds every page. Run: python3 tools/build.py
 import json,re
 import os
-H=os.path.dirname(os.path.abspath(__file__));D=os.path.dirname(H)+'/';DOMAIN='joinsera.us' # change to toolbelle.com once it's bought, then rebuild
+H=os.path.dirname(os.path.abspath(__file__));D=os.path.dirname(H)+'/';DOMAIN='toolbelle.com' # every joinsera.us below becomes this
 B=f'https://{DOMAIN}/'
 def put(f,t): open(D+f,'w').write(t.replace('joinsera.us',DOMAIN))
 NAV=[('product.html','How it works'),('pricing.html','Pricing'),('guides.html','Guides'),('about.html','About')]

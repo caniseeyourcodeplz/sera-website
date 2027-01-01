@@ -8,7 +8,7 @@ NAV=[('product.html','How it works'),('pricing.html','Pricing'),('guides.html','
 MENU='''<div class="has"><button type="button" aria-expanded="false">Product</button><div class="drop"><a href="index.html#hear">Hear a call<small>55 seconds, start to booked</small></a><a href="product.html">How it works<small>From setup to your first call</small></a><a href="index.html#rule">Set the rules<small>Decide what it says</small></a><a href="index.html#worth">What you're losing<small>Run your own numbers</small></a></div></div><a href="pricing.html">Pricing</a><div class="has"><button type="button" aria-expanded="false">Guides</button><div class="drop"><a href="roofing-answering-service.html">Pick an answering service<small>What to ask before you pay</small></a><a href="roofing-call-script.html">Phone script for roofers<small>What to ask, in order</small></a><a href="forward-missed-calls.html">Forward missed calls<small>Codes and settings</small></a></div></div><a href="about.html">About</a>'''
 LOGO='<a class="logo" href="index.html"><img src="assets/logo/toolbelle.svg" width="180" height="42" alt="Toolbelle home"></a>'
 LOGO2=LOGO.replace('toolbelle.svg','toolbelle-light.svg')
-ORG={"@type":"Organization","@id":B+"#org","name":"Toolbelle","url":B,"logo":B+"apple-touch-icon.png","email":"hello@joinsera.us","founder":{"@type":"Person","name":"Aayan Imran"},"address":{"@type":"PostalAddress","addressRegion":"NY","addressCountry":"US"}}
+ORG={"@type":"Organization","@id":B+"#org","name":"Toolbelle","url":B,"logo":B+"apple-touch-icon.png","email":"aayan@joinsera.us","founder":{"@type":"Person","name":"Aayan Imran"},"address":{"@type":"PostalAddress","addressRegion":"NY","addressCountry":"US"}}
 urls=[]
 EXTRA='\n<script src="js/page.js"></script>'
 def page(f,title,desc,body,ld=None,index=True):
@@ -59,7 +59,7 @@ def page(f,title,desc,body,ld=None,index=True):
 <div>{LOGO2}<p>AI receptionist for roofers. Built in New York.</p></div>
 <div><b>Product</b><a href="index.html#try">Try it free</a><a href="product.html">How it works</a><a href="pricing.html">Pricing</a><a href="demo.html">Book a call</a></div>
 <div><b>Guides</b><a href="roofing-answering-service.html">Picking a roofing answering service</a><a href="roofing-call-script.html">Phone script for roofers</a><a href="forward-missed-calls.html">Forwarding missed calls</a></div>
-<div><b>Company</b><a href="about.html">About</a><a href="mailto:hello@joinsera.us">hello@joinsera.us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+<div><b>Company</b><a href="about.html">About</a><a href="mailto:aayan@joinsera.us">aayan@joinsera.us</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
 </div>
 <p class="fine">&copy; 2026 Toolbelle</p>
 </div></footer>
@@ -210,7 +210,7 @@ page('about.html','About Toolbelle','Toolbelle is built in New York by Aayan Imr
 <p>I'm Aayan Imran. I live in New York. I run a mobile detailing business, and I work with my sister in construction.</p>
 <p>In both, new work starts with a phone call, and it tends to come when nobody has a free hand. I built Toolbelle to take that call.</p>
 <p>We're starting with roofers because one missed call can be a whole roof. If you sign up, I set it up with you, and I'm the one you call when something's off.</p>
-<p><a class="go" href="mailto:hello@joinsera.us">hello@joinsera.us</a></p></div></div><img src="media/story/ring-p.webp" alt="A phone ringing in an empty work truck" width="720" height="863"></div></section>{END}''')
+<p><a class="go" href="mailto:aayan@joinsera.us">aayan@joinsera.us</a></p></div></div><img src="media/story/ring-p.webp" alt="A phone ringing in an empty work truck" width="720" height="863"></div></section>{END}''')
 
 page('demo.html','Book a Call | Toolbelle','Talk to us about putting Toolbelle on your roofing company\'s phone.','''
 <section class="top dark"><div class="wrap book"><div><h1>Let's talk about your phone</h1><p class="lead">Tell us who answers now and which calls get away. We'll show you Toolbelle handling yours, without the time limit.</p><p style="margin-top:34px">Haven't heard it yet? Call the demo at <a href="tel:+15163633139" style="color:#fff;font-weight:600;white-space:nowrap">(516) 363-3139</a></p></div>

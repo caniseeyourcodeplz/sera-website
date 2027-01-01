@@ -2,8 +2,8 @@
 import json,re
 import os
 H=os.path.dirname(os.path.abspath(__file__));D=os.path.dirname(H)+'/';DOMAIN='toolbelle.com' # every joinsera.us below becomes this
-B=f'https://{DOMAIN}/'
-def put(f,t): open(D+f,'w').write(t.replace('joinsera.us',DOMAIN))
+B=f'https://www.{DOMAIN}/'
+def put(f,t): open(D+f,'w').write(t.replace('https://joinsera.us','https://www.'+DOMAIN).replace('joinsera.us',DOMAIN))
 NAV=[('product.html','How it works'),('pricing.html','Pricing'),('guides.html','Guides'),('about.html','About')]
 MENU='''<div class="has"><button type="button" aria-expanded="false">Product</button><div class="drop"><a href="index.html#hear">Hear a call<small>55 seconds, start to booked</small></a><a href="product.html">How it works<small>From setup to your first call</small></a><a href="index.html#rule">Set the rules<small>Decide what it says</small></a><a href="index.html#worth">What you're losing<small>Run your own numbers</small></a></div></div><a href="pricing.html">Pricing</a><div class="has"><button type="button" aria-expanded="false">Guides</button><div class="drop"><a href="roofing-answering-service.html">Pick an answering service<small>What to ask before you pay</small></a><a href="roofing-call-script.html">Phone script for roofers<small>What to ask, in order</small></a><a href="forward-missed-calls.html">Forward missed calls<small>Codes and settings</small></a></div></div><a href="about.html">About</a>'''
 LOGO='<a class="logo" href="index.html"><img src="assets/logo/toolbelle.svg" width="180" height="42" alt="Toolbelle home"></a>'
